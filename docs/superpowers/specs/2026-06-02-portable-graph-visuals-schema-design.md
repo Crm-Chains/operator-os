@@ -112,6 +112,17 @@ forward-compatible, same pattern as ai-agency.
 The exact JSON that must appear as `.obsidian/graph.json → colorGroups`, matching the
 table above row-for-row. This is the structural-diff target for wiki-lint Check 11.
 
+### Deliverable 1b — Seed `operator-os/.obsidian/graph.json`
+
+operator-os currently ships **no `.obsidian/` directory**, so a fresh clone has nothing for
+Check 11 to diff against and the operator sees an uncolored graph. To honor the "working
+graph day one" decision, seed a minimal valid `.obsidian/graph.json` whose `colorGroups`
+**is** the canonical block. The operator opens the vault and the palette is already live.
+Keep the rest of the graph config at Obsidian defaults so we are not shipping opinionated
+force/zoom settings. Confirm `.obsidian/` is not gitignored in operator-os (add a narrow
+exception if it is — we want `graph.json` tracked, even if other `.obsidian/` workspace
+files are ignored).
+
 #### Section: Palette Selection Guidance
 
 For the rare case a new strong color is justified: pick a hue that contrasts with all
@@ -131,7 +142,10 @@ Add two checks to the existing lint skill (which currently runs Checks 1–10):
 - **Check 11 — Graph Visuals Drift.** Parse `.obsidian/graph.json`, extract `colorGroups`,
   structurally diff against the canonical block in `graph-visuals.md`. Report missing,
   reordered, or extra entries. Report-only (operator decides whether their customization is
-  intentional) — but the diff must surface.
+  intentional) — but the diff must surface. **If `.obsidian/graph.json` is absent**, do not
+  error: report "no graph.json found — copy the canonical block from graph-visuals.md to
+  enable the colored graph" (this path matters for operators who deleted or never opened the
+  seeded vault).
 - **Check 11a — Palette Coverage.** Any prefix in `wiki/schema/naming.md` with no matching
   color group is flagged, keeping the palette and naming schema in lockstep.
 
@@ -156,8 +170,9 @@ LINT operation's read list.
 
 ## Success Criteria
 
-1. A new operator cloning operator-os finds `wiki/schema/graph-visuals.md` and can stand up
-   a meaningful colored graph by copying the canonical JSON into `.obsidian/graph.json`.
+1. A new operator cloning operator-os opens the vault to a meaningful colored graph
+   immediately (seeded `.obsidian/graph.json`), and finds `wiki/schema/graph-visuals.md`
+   explaining why each color does what it does.
 2. The five principles are stated portably enough that an operator with a *different*
    taxonomy can re-derive their own palette from them.
 3. `/wiki-lint` reports graph drift (Check 11) and palette-coverage gaps (Check 11a).
