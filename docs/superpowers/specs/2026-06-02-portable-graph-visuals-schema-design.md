@@ -50,10 +50,10 @@ per project is only the **entity→role binding**.
 | Anchor (gravity) | bright gold | `#facc15` | `16436245` | the thing everything orbits |
 | Operating unit | rose-pink | `#ec4899` | `15485081` | org units you scan to first |
 | Mass (recedes) | muted lavender | `#a78bfa` | `10980346` | the biggest cluster — must go quiet |
-| Tools | sky blue | `#38bdf8` | `3717112` | capabilities built on top |
+| Tools | sky blue | `#38bdf8` | `3718648` | capabilities built on top |
 | Endpoint / connector | deep rose | `#be185d` | `12458077` | external connections |
 | Live work (burns) | red | `#ef4444` | `15680580` | in-flight work, HITL blockers |
-| Pending (softer live) | salmon | `#fda4af` | `16622255` | things to consider, not yet in flight |
+| Pending (softer live) | salmon | `#fda4af` | `16622767` | things to consider, not yet in flight |
 | Intake stream | bright lime | `#bef264` | `12513892` | raw sources being eaten |
 | Digested / learning | slate-blue | `#475569` | `4674921` | the muted knowledge background |
 | Orphan (always last) | alarm orange | `#f59e0b` | `16096779` | structural gaps |
