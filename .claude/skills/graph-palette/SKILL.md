@@ -33,7 +33,9 @@ Run when the structure is new or has changed.
    - List top-level directories under `wiki/wiki/` and any project roots.
    - Count pages per candidate entity to find the "mass" (largest cluster).
 2. **Propose bindings.** Apply the derivation method from `graph-visuals.md`:
-   - Mass → the largest entity. Anchor → the most-referenced entity.
+   - Mass → the largest entity. Anchor → the most-referenced entity, or the entity
+     structurally central to the vault's purpose if reference counts are too sparse to
+     distinguish.
    - Intake → raw/source material. Digested → concepts/syntheses/meta.
    - Live → in-flight work. Pending → drafted-not-started.
    - Leave a role unbound if no entity fits — do not force it.
@@ -51,11 +53,18 @@ Run when the structure is new or has changed.
 4. **On approval, write both targets in lockstep:**
    - Replace the **Project-palette zone** of `wiki/schema/graph-visuals.md` (bindings table
      + canonical `colorGroups` JSON block). Leave the universal zone untouched.
-   - Write the same `colorGroups` array into `.obsidian/graph.json` (preserve all other
-     keys; if the file does not exist, create it from the seed template in the spec).
-   - Order groups so `tag:#orphan` is always last.
-5. **Verify** the two `colorGroups` are byte-identical (parse both, compare). Report
-   bindings written and any unbound roles.
+   - If `.obsidian/graph.json` does not exist, create it with Obsidian's default keys plus
+     the derived `colorGroups` (skeleton below); otherwise preserve all existing keys and
+     replace only `colorGroups`.
+
+     ```json
+     { "collapse-filter": true, "search": "", "showTags": false, "showAttachments": false, "hideUnresolved": false, "showOrphans": true, "collapse-color-groups": false, "colorGroups": [], "collapse-display": true, "showArrow": false, "textFadeMultiplier": 0, "nodeSizeMultiplier": 1, "lineSizeMultiplier": 1, "collapse-forces": true, "centerStrength": 0.5, "repelStrength": 10, "linkStrength": 1, "linkDistance": 250, "scale": 1, "close": false }
+     ```
+   - Order groups so `tag:#orphan` is always last. Obsidian applies the last matching
+     group, so order from most-general to most-specific, with `tag:#orphan` always last.
+5. **Verify** the two `colorGroups` are structurally equivalent — parse both and compare
+   the `colorGroups` array by order and values, not by raw bytes (whitespace may differ).
+   Report bindings written and any unbound roles.
 
 ## Mode: apply
 
@@ -64,8 +73,12 @@ with the schema without re-deriving.
 
 1. Parse the canonical `colorGroups` block from `wiki/schema/graph-visuals.md`
    (project-palette zone).
-2. Write it into `.obsidian/graph.json → colorGroups`, preserving all other keys.
-3. Report: "applied N color groups; reload the graph (Ctrl+G or reopen Obsidian)."
+2. If `.obsidian/graph.json` does not exist, create it using the same skeleton as `derive`
+   (default keys + the canonical `colorGroups`) instead of inserting — so `apply` works on
+   a vault that never ran `derive`. Otherwise preserve all existing keys and replace only
+   `colorGroups`.
+3. Report: "applied N color groups; reload the graph — close and reopen Obsidian (most
+   reliable), or try Ctrl+G."
 
 ## Guardrails
 
