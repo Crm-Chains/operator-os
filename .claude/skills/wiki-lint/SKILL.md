@@ -27,6 +27,7 @@ comparison (contradictions, provenance drift).
 2. Read `wiki/schema/tag-taxonomy.md` — canonical tag vocabulary.
 3. Read `wiki/wiki/index.md` — full page inventory.
 4. Read `wiki/log.md` — recent activity context.
+5. Read `wiki/schema/graph-visuals.md` — canonical palette and the role→hue constant for Checks 11/11a.
 
 ## Lint Checks
 
@@ -152,6 +153,33 @@ for that type.
 
 **Offer to fix:** rename files and update inbound wikilinks.
 
+### Check 11 — Graph Visuals Drift
+
+`.obsidian/graph.json → colorGroups` must match the canonical block in
+`wiki/schema/graph-visuals.md` (project-palette zone).
+
+**How to check:** parse both. Extract the JSON block under "Canonical colorGroups block"
+from `graph-visuals.md`; parse `.obsidian/graph.json` and read its `colorGroups`. Compare
+structurally (same entries, same order). Report missing, reordered, or extra groups.
+
+**If `.obsidian/graph.json` is absent:** do not error — report "no graph.json found; run
+`graph-palette apply` to generate it."
+
+**Report only** — an operator's intentional customization is their call; the diff just has
+to surface. To re-sync, the operator runs `graph-palette apply`.
+
+### Check 11a — Palette Coverage
+
+Every entity prefix in `wiki/schema/naming.md` should map to a color group, so new entities
+are never left unpainted.
+
+**How to check:** extract the prefixes from the `naming.md` prefix table; for each, confirm
+it appears in some `colorGroups` query in `graph-visuals.md`. Flag any prefix with no
+coverage.
+
+**Offer to fix:** suggest running `graph-palette derive` to rebind the structure (it folds
+new prefixes into the appropriate role).
+
 ## Auto-fix vs. Report
 
 | Check | Action |
@@ -167,6 +195,8 @@ for that type.
 | #7 Provenance drift | Offer to fix |
 | #9 Tag limit violations | Offer to fix |
 | #10 Filename conventions | Offer to fix |
+| #11 Graph visuals drift | Report only — re-sync via `graph-palette apply` |
+| #11a Palette coverage | Offer to fix — run `graph-palette derive` |
 
 ## Output Format
 
@@ -206,6 +236,12 @@ for that type.
 
 ### Filename Convention Issues (N found)
 - `wiki/_meta/wrong-name.md` — meta pages must begin with "Meta - "
+
+### Graph Visuals Drift (N found)
+- `.obsidian/graph.json` — 2 groups reordered vs. canonical block
+
+### Palette Coverage Gaps (N found)
+- `naming.md` prefix `Report -` has no color group — run `graph-palette derive`
 ```
 
 ## After Linting
