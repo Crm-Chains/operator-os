@@ -36,7 +36,7 @@ a first-class *role*, not merely a new entity. New entities bind to existing rol
 Every page must earn ≥1 incoming wikilink within one lint cycle of creation. Orphans get
 the `orphan` tag auto-applied by `wiki-lint` Check 1 (this file does not duplicate that
 check). Exempt: `type: hub` pages, `Hub - ` filename prefix, and vault-root admin files
-(`index.md`, `log.md`, `CLAUDE.md`).
+(`index.md`, `log.md`, `CLAUDE.md`) (update this list if vault-root admin files change).
 
 ### Role → hue constant (the invariant)
 
@@ -81,14 +81,14 @@ automates this; you can also run it by hand.
 
 If a project truly needs a tenth+ role, pick a hue that contrasts with all existing groups
 on Obsidian's dark theme. Avoid the reserved jobs: alarm orange = orphans, red = live work,
-muted slate = digested. Compute the decimal with `parseInt("rrggbb", 16)` and add the row
+muted slate = digested. Compute the decimal with `parseInt("rrggbb", 16)` (e.g. `parseInt("facc15", 16)` → `16436245`) and add the row
 to both the constant table and the JSON in the same change.
 
 ### Footgun — "Restore" wipes the palette
 
 Obsidian's **Restore default** button sets `colorGroups: []` and you lose the entire
 palette. Do not click it. Recovery: run `graph-palette apply` (re-asserts the canonical
-block from this file into `.obsidian/graph.json`), then reload the graph (close + reopen
+block from this file — see the canonical colorGroups block in the Project-palette zone below — into `.obsidian/graph.json`), then reload the graph (close + reopen
 Obsidian, or `Ctrl+G`). To clear a single group, delete it from the Groups panel — never
 use Restore.
 
@@ -107,10 +107,10 @@ use Restore.
 | Operating unit | Swarm → `file:"Swarm - "` |
 | Mass | Agent → `file:"Agent - "` |
 | Tools | Skill → `file:"Skill - "` |
-| Endpoint | MCP → `file:"MCP - "` *(forward-compat: paints once MCP pages exist)* |
+| Endpoint / connector | MCP → `file:"MCP - "` *(forward-compat: paints once MCP pages exist)* |
 | Live | Task → `file:"Task - "` |
 | Pending | Idea → `file:"Idea - "` |
-| Intake | Source → `file:"Source - " OR path:"raw/"` |
+| Intake stream | Source → `file:"Source - " OR path:"raw/"` |
 | Digested | Concept / Synthesis / Meta → `file:"Concept - " OR file:"Synthesis - " OR file:"Meta - "` |
 | Orphan | `tag:#orphan` |
 
@@ -147,10 +147,10 @@ uses the **same roles and hues** — only the bindings differ:
 | Operating unit | Portfolio → `file:"Portfolio - "` |
 | Mass | Indicators + Signals → `file:"Indicator - " OR file:"Signal - "` |
 | Tools | Skill → `file:"Skill - "` |
-| Endpoint | Broker + DataFeed → `file:"Broker - " OR file:"DataFeed - "` |
-| Live | open Position + running Backtest → `file:"Position - " OR file:"Backtest - "` |
+| Endpoint / connector | Broker + DataFeed → `file:"Broker - " OR file:"DataFeed - "` |
+| Live | Open Position + Running Backtest → `file:"Position - " OR file:"Backtest - "` |
 | Pending | Hypothesis → `file:"Hypothesis - "` |
-| Intake | raw market data → `path:"raw/"` |
+| Intake stream | raw market data → `path:"raw/"` |
 | Digested | Research + Postmortem → `file:"Research - " OR file:"Postmortem - "` |
 | Orphan | `tag:#orphan` |
 
