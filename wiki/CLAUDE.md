@@ -74,7 +74,7 @@ Check for:
 
 Lint must fix deterministic issues (missing fields, broken links) directly. Flag ambiguous issues for operator review. Run `cross-linker` after lint to insert missing `[[links]]`.
 
-Schema dispatch: `schema/governance.md` + `schema/frontmatter.md`
+Schema dispatch: `schema/governance.md` + `schema/frontmatter.md` + `schema/graph-visuals.md`
 Skill: `/wiki-lint`
 
 ---
@@ -89,6 +89,8 @@ Skill: `/wiki-lint`
 | New page (manual) | `page-types.md` + `naming.md` + `frontmatter.md` | — |
 | Tag normalization | `tags.md` | `/tag-taxonomy` |
 | Full vault rebuild | all schema files | `/wiki-rebuild` |
+| Graph colors / visual schema | `schema/graph-visuals.md` | — |
+| Graph palette derive/apply | `schema/graph-visuals.md` | `/graph-palette` |
 | Health dashboard | — | `/wiki-status` |
 
 ## Rules
