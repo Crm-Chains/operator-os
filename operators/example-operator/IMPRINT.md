@@ -133,8 +133,9 @@ NOTIFY_WEBHOOK_URL=     # purpose: webhook for completion notifications (optiona
 ### Commands to register
 
 ```
-- /research-topic   model: claude-opus    purpose: one-shot trigger for the research
-                                           swarm; prompts for topic + depth setting
+- (none) The research swarm starts from a plain-words request:
+         "Run the example-research-swarm on <topic>". If that becomes routine,
+         wrap it in a command with skill-creator and register its model pin.
 ```
 
 ---
@@ -155,7 +156,7 @@ NOTIFY_WEBHOOK_URL=     # purpose: webhook for completion notifications (optiona
 ```
 - name: weekly-research-refresh
   cron: "0 8 * * 1"    # Monday 08:00
-  command: /research-topic --topic "$(cat operators/example-operator/current-topic.txt)"
+  prompt: "Run the example-research-swarm on the topic in operators/example-operator/current-topic.txt"
   purpose: Re-run the research swarm on the current standing topic each week; new
            findings are diffed against the wiki and only net-new claims are written.
            (Stub — uncomment and register via /schedule when ready to activate.)
@@ -182,7 +183,7 @@ NOTIFY_WEBHOOK_URL=     # purpose: webhook for completion notifications (optiona
 > Status as of initial synthetic imprint.
 
 - [x] Identity fields filled in
-- [x] Wiki taxonomy created (`/wiki-setup` — run at onboard time)
+- [x] Wiki taxonomy created (`/onboard`)
 - [x] ROUTER entries added
 - [ ] Prior knowledge ingested (`/wiki-ingest` — run against style guide URL above)
 - [x] `.env.example` rows added for WEBSEARCH_API_KEY, WEBFETCH_USER_AGENT, NOTIFY_WEBHOOK_URL
@@ -190,7 +191,7 @@ NOTIFY_WEBHOOK_URL=     # purpose: webhook for completion notifications (optiona
 - [x] Chassis skills pruned to keep list
 - [x] example-research-swarm activated vs `swarms/PROTOCOL.md`
 - [ ] summarize-source skill authored (`.claude/skills/summarize-source/SKILL.md`)
-- [x] /research-topic command registered with model pin
+- [x] Research trigger documented (a plain-words request; no command needed)
 - [x] Stop hook added to `.claude/settings.json`
 - [ ] weekly-research-refresh schedule registered via `/schedule` (stub only)
 - [ ] `/audit` run and baseline report written to wiki

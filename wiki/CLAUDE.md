@@ -54,7 +54,7 @@ Steps:
 4. If the answer is non-trivial and reusable, offer to file it as `wiki/wiki/syntheses/<slug>.md`.
 
 Schema dispatch: `wiki/ROUTER.md` only — no schema files needed for a standard query.
-Skill: `/wiki-query <question>`
+Skill: none. Ask in plain words.
 
 ---
 
@@ -84,11 +84,11 @@ Skill: `/wiki-lint`
 | Operation | Schema files to load | Skill |
 |-----------|---------------------|-------|
 | INGEST | `naming.md` + `frontmatter.md` + `page-types.md` | `/wiki-ingest` |
-| QUERY | `ROUTER.md` only | `/wiki-query` |
+| QUERY | `ROUTER.md` only | — (ask in plain words) |
 | LINT | `governance.md` + `frontmatter.md` | `/wiki-lint` |
 | New page (manual) | `page-types.md` + `naming.md` + `frontmatter.md` | — |
 | Tag normalization | `tags.md` | `/tag-taxonomy` |
-| Full vault rebuild | all schema files | `/wiki-rebuild` |
+| Full vault rebuild | all schema files | `/tag-taxonomy`, then `/wiki-lint`, then `/cross-linker` |
 | Graph colors / visual schema | `schema/graph-visuals.md` | — |
 | Graph palette derive/apply | `schema/graph-visuals.md` | `/graph-palette` |
 | Health dashboard | — | `/wiki-status` |

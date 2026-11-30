@@ -106,7 +106,7 @@ Compounding gaps (appeared in 2+ of the last 4 audits) are flagged.
 | 3 | <title> | <type> | <tier> | proposed |
 
 Update `Status` to `accepted` / `rejected` / `deferred` as decisions are made.
-Implementation is a separate cycle — accepted proposals become `/gsd-plan-phase` inputs or direct build tasks.
+Implementation is a separate cycle — accepted proposals become planning inputs or direct build tasks.
 ```
 
 ---

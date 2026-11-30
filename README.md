@@ -56,8 +56,8 @@ git config core.hooksPath .githooks
 /onboard
 
 # 4. Run the example swarm (zero credentials required)
-#    Open Claude Code in this directory, then:
-/swarm example-research-swarm "the topic you want researched"
+#    Open Claude Code in this directory and ask, in plain words:
+#    "Run the example-research-swarm on <the topic you want researched>"
 
 # 5. Read the output brief and the wiki pages it wrote
 

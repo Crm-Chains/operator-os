@@ -13,7 +13,7 @@ Run this composite weekly (or before any major query session):
 /wiki-status    ← dashboard: page count, stale flags, health score
 ```
 
-The `/audit` ritual calls `/wiki-status` automatically. The `/wiki-rebuild` skill runs these in sequence after structural schema changes.
+The `/audit` ritual calls `/wiki-status` automatically. After structural schema changes, run `/tag-taxonomy`, `/wiki-lint` and `/cross-linker`, in that order.
 
 ---
 
@@ -54,7 +54,7 @@ When two sources or pages contradict each other:
 Schema changes (new page types, new frontmatter fields, new tag prefixes) are infrequent and consequential:
 1. Update the relevant file in `wiki/schema/`.
 2. Record the decision in `docs/adr/` (short ADR noting what changed and why).
-3. Run `/wiki-rebuild` to propagate the change across all existing pages.
+3. Run `/tag-taxonomy`, `/wiki-lint` and `/cross-linker`, in that order, to propagate the change across all existing pages.
 4. Update `wiki/wiki/_meta/index.md` if the change affects how pages are categorized.
 
 ---

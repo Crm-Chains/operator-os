@@ -24,7 +24,7 @@
 
 > Context = persistent thinking that survives sessions.
 > Name the knowledge domains this operator cares about. Each domain seeds one or more wiki
-> taxonomy entries and ROUTER pointers. `/wiki-setup` and `/wiki-ingest` use this list.
+> taxonomy entries and ROUTER pointers. `/onboard` and `/wiki-ingest` use this list.
 
 ### Knowledge domains
 
@@ -36,7 +36,7 @@
 
 ### Wiki taxonomy seeds
 
-> Which top-level wiki categories should `/wiki-setup` create?
+> Which top-level wiki categories should `/onboard` seed?
 > Match these to `wiki/schema/tag-taxonomy.md` top-level tags.
 
 ```
@@ -206,7 +206,7 @@
 > Track onboarding completion. Check off each item as it is done.
 
 - [ ] Identity fields filled in
-- [ ] Wiki taxonomy created (`/wiki-setup`)
+- [ ] Wiki taxonomy created (`/onboard`)
 - [ ] ROUTER entries added
 - [ ] Prior knowledge ingested (`/wiki-ingest`)
 - [ ] `.env.example` rows added for all Connection vars

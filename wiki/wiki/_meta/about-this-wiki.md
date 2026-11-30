@@ -47,7 +47,7 @@ TAG (/tag-taxonomy)        ← apply controlled vocabulary; add frontmatter
 LINT (/wiki-lint)          ← check health: broken links, stale dates, drift
    │
    ▼
-QUERY (/wiki-query)        ← agents and operators retrieve knowledge on demand
+QUERY (plain words)        ← agents and operators retrieve knowledge on demand
         ↑
         └── maintenance loop keeps the pipeline healthy over time
 ```

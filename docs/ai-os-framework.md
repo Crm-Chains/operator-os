@@ -79,7 +79,7 @@ The OS has a built-in self-improvement cycle driven by three slash commands. Run
 | `/audit` | Weekly | Grades each C layer against the workspace's own standards. Names gaps. Computes drift since the last audit. Writes a structured report to the wiki. |
 | `/level-up` | Weekly, after `/audit` | Applies the Three Ms to the top gaps from the audit. Emits a prioritized improvement queue — EAD-ordered, with proposed skills and model pins. Reads prior audits to detect compounding patterns. |
 
-**Output convention:** each ritual writes its latest result to the wiki (queryable via `/wiki-query`) and archives history under `wiki/wiki/_meta/history/`.
+**Output convention:** each ritual writes its latest result to the wiki (ask Claude for it in plain words) and archives history under `wiki/wiki/_meta/history/`.
 
 ---
 
