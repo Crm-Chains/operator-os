@@ -42,7 +42,9 @@ check). Exempt: `type: hub` pages, `Hub - ` filename prefix, and vault-root admi
 
 This table never changes. It is what makes every operator's graph look like the same
 family regardless of taxonomy. Decimal RGB = `R<<16 | G<<8 | B` (Obsidian's `graph.json`
-storage format). Groups listed later win the color, so `orphan` is always last.
+storage format). Obsidian gives a page the color of the first group that matches it, so
+specific groups come first and `orphan` is always last: it colors only the pages that no
+other group claims.
 
 | Visual role | Hue | Hex | Decimal RGB | Job |
 |---|---|---|---|---|

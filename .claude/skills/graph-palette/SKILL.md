@@ -60,8 +60,9 @@ Run when the structure is new or has changed.
      ```json
      { "collapse-filter": true, "search": "", "showTags": false, "showAttachments": false, "hideUnresolved": false, "showOrphans": true, "collapse-color-groups": false, "colorGroups": [], "collapse-display": true, "showArrow": false, "textFadeMultiplier": 0, "nodeSizeMultiplier": 1, "lineSizeMultiplier": 1, "collapse-forces": true, "centerStrength": 0.5, "repelStrength": 10, "linkStrength": 1, "linkDistance": 250, "scale": 1, "close": false }
      ```
-   - Order groups so `tag:#orphan` is always last. Obsidian applies the last matching
-     group, so order from most-general to most-specific, with `tag:#orphan` always last.
+   - Obsidian applies the first matching group, so order from most-specific to
+     most-general, with `tag:#orphan` always last; it then colors only the pages that
+     no other group claims.
 5. **Verify** the two `colorGroups` are structurally equivalent — parse both and compare
    the `colorGroups` array by order and values, not by raw bytes (whitespace may differ).
    Report bindings written and any unbound roles.
