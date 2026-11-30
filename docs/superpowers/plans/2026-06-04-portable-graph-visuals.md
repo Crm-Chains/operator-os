@@ -10,7 +10,7 @@
 
 **Spec:** [docs/superpowers/specs/2026-06-02-portable-graph-visuals-schema-design.md](../specs/2026-06-02-portable-graph-visuals-schema-design.md)
 
-**Working directory:** All paths are relative to `C:\Users\nexus\operator-os` (a separate git repo from ai-agency). Run every git command from there. This repo has a `secret-scan` pre-commit hook — let it run, never bypass.
+**Working directory:** All paths are relative to the operator-os repository root (a separate git repo from ai-agency). Run every git command from there. This repo has a `secret-scan` pre-commit hook — let it run, never bypass.
 
 ---
 
